@@ -6,8 +6,8 @@
 
 /* ---------- 1. SETTINGS (change these if needed) ---------- */
 // const API_URL = "http://127.0.0.1:8000/predict";
-const API_URL = "http://127.0.0.1:8000/predict";
-const REQUEST_TIMEOUT_MS = 15000; // stop waiting after 15 seconds
+const API_URL = "/predict";
+const REQUEST_TIMEOUT_MS = 60000; // stop waiting after 15 seconds
 const TOTAL_STEPS = 3;
 
 const STEP_TITLES = {

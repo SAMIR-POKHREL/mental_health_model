@@ -3,6 +3,7 @@ from fastapi import FastAPI
 import pandas as pd
 from schemas import StudentData,response_schema
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 app=FastAPI()
 
@@ -13,14 +14,24 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+
+
+# front end routes
+@app.get('/',include_in_schema=False)
+def home():
+    return FileResponse("index.html")
+
+@app.get('/style.css',include_in_schema=False)
+def css():
+    return FileResponse("style.css")
+@app.get('/script.js',include_in_schema=False)
+def js():
+    return FileResponse("script.js")
+
+
     
 
 model=joblib.load("mental_model.pkl")
-@app.get('/')
-def home():
-    return {
-        "message":'welcome to my api haha'
-    }
 
 
 top_countries=['Other', 'India', 'USA', 'Canada', 'Australia', 'UK', 'Germany',
