@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindTrack | Digital Lifestyle & Wellbeing Assessment</title>
+  <meta name="description" content="ML-powered assessment exploring social media habits, sleep, study and wellbeing." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide icons (loaded from CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand">
+        <span class="brand__icon"><i data-lucide="brain"></i></span>
+        <span class="brand__name">MindTrack</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#about">About</a>
+        <a href="#assessment" class="btn btn--primary btn--small nav-links__cta">Start Assessment</a>
+      </nav>
+
+      <!-- Hamburger button (mobile only) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="container hero__inner">
+        <div class="hero__text reveal">
+          <span class="badge"><i data-lucide="sparkles"></i> Machine Learning Project</span>
+          <h1>Understand Your Digital Lifestyle. <span class="gradient-text">Explore Your Mental Wellbeing.</span></h1>
+          <p>
+            An ML-powered assessment that explores the relationship between social media habits,
+            academic activities, sleep, physical activity, and mental wellbeing.
+          </p>
+          <div class="hero__buttons">
+            <a href="#assessment" class="btn btn--primary">Start Assessment <i data-lucide="arrow-right"></i></a>
+            <a href="#how-it-works" class="btn btn--ghost">Learn More</a>
+          </div>
+          <p class="hero__note">
+            <i data-lucide="info"></i>
+            This is a student ML project, not a medical or diagnostic tool.
+          </p>
+        </div>
+
+        <!-- CSS-only visual: floating cards around a glowing core -->
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="orb">
+            <div class="orb__core"><i data-lucide="brain"></i></div>
+          </div>
+          <div class="float-card float-card--1"><i data-lucide="smartphone"></i><span>Screen time</span></div>
+          <div class="float-card float-card--2"><i data-lucide="moon"></i><span>Sleep</span></div>
+          <div class="float-card float-card--3"><i data-lucide="book-open"></i><span>Study</span></div>
+          <div class="float-card float-card--4">
+            <i data-lucide="bar-chart-3"></i><span>Analytics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ASSESSMENT ===================== -->
+    <section class="section" id="assessment">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>Take the Assessment</h2>
+          <p>Answer 12 quick questions across three steps. It takes about two minutes.</p>
+        </div>
+
+        <div class="card assessment reveal">
+
+          <!-- ---------- FORM AREA ---------- -->
+          <div id="formArea">
+            <!-- Progress indicator -->
+            <div class="progress">
+              <div class="progress__top">
+                <span id="stepLabel" class="progress__label">Step 1 of 3</span>
+                <span id="stepTitle" class="progress__title">Personal Information</span>
+              </div>
+              <div class="progress__bar"><div class="progress__fill" id="progressFill"></div></div>
+              <div class="progress__dots">
+                <span class="dot is-active" data-dot="1">1</span>
+                <span class="dot" data-dot="2">2</span>
+                <span class="dot" data-dot="3">3</span>
+              </div>
+            </div>
+
+            <form id="assessmentForm" novalidate>
+
+              <!-- ===== STEP 1: Personal Information ===== -->
+              <div class="form-step is-active" data-step="1">
+                <div class="grid">
+                  <div class="field">
+                    <label for="Age">Age</label>
+                    <div class="input-wrap">
+                      <i data-lucide="user"></i>
+                      <input type="number" id="Age" name="Age" min="10" max="100" step="1" placeholder="e.g. 21" required />
+                    </div>
+                    <small class="hint">Between 10 and 100</small>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Gender">Gender</label>
+                    <div class="input-wrap">
+                      <i data-lucide="users"></i>
+                      <select id="Gender" name="Gender" required>
+                        <option value="" selected disabled>Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                      </select>
+                    </div>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Country">Country</label>
+                    <div class="input-wrap">
+                      <i data-lucide="globe"></i>
+                      <select id="Country" name="Country" required>
+                        <option value="" selected disabled>Select country</option>
+                        <!-- Countries are added by script.js -->
+                      </select>
+                    </div>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Academic_Level">Academic Level</label>
+                    <div class="input-wrap">
+                      <i data-lucide="graduation-cap"></i>
+                      <select id="Academic_Level" name="Academic_Level" required>
+                        <option value="" selected disabled>Select level</option>
+                        <option>Undergraduate</option>
+                        <option>Graduate</option>
+                        <option>High School</option>
+                      </select>
+                    </div>
+                    <span class="error-msg"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== STEP 2: Digital Lifestyle ===== -->
+              <div class="form-step" data-step="2">
+                <div class="grid">
+                  <div class="field">
+                    <label for="Most_Used_Platform">Most Used Platform</label>
+                    <div class="input-wrap">
+                      <i data-lucide="smartphone"></i>
+                      <select id="Most_Used_Platform" name="Most_Used_Platform" required>
+                        <option value="" selected disabled>Select platform</option>
+                        <option>Facebook</option>
+                        <option>LinkedIn</option>
+                        <option>Instagram</option>
+                        <option>Snapchat</option>
+                        <option>Twitter</option>
+                        <option>YouTube</option>
+                        <option>TikTok</option>
+                        <option>LINE</option>
+                        <option>KakaoTalk</option>
+                        <option>VKontakte</option>
+                        <option>WhatsApp</option>
+                        <option>WeChat</option>
+                      </select>
+                    </div>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Purpose_Of_Use">Purpose of Use</label>
+                    <div class="input-wrap">
+                      <i data-lucide="target"></i>
+                      <select id="Purpose_Of_Use" name="Purpose_Of_Use" required>
+                        <option value="" selected disabled>Select purpose</option>
+                        <option>Networking</option>
+                        <option>Education</option>
+                        <option>Entertainment</option>
+                        <option>News</option>
+                      </select>
+                    </div>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Avg_Daily_Usage_Hours">Average Daily Usage (hours)</label>
+                    <div class="input-wrap">
+                      <i data-lucide="clock"></i>
+                      <input type="number" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.1" placeholder="e.g. 5.5" required />
+                    </div>
+                    <small class="hint">Between 0 and 24 hours</small>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Daily_Unlocks">Daily Phone Unlocks</label>
+                    <div class="input-wrap">
+                      <i data-lucide="lock-open"></i>
+                      <input type="number" id="Daily_Unlocks" name="Daily_Unlocks" min="0" step="1" placeholder="e.g. 80" required />
+                    </div>
+                    <small class="hint">How many times you unlock your phone per day</small>
+                    <span class="error-msg"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== STEP 3: Lifestyle & Wellbeing ===== -->
+              <div class="form-step" data-step="3">
+                <div class="grid">
+                  <div class="field">
+                    <label for="Study_Hours">Study Hours (per day)</label>
+                    <div class="input-wrap">
+                      <i data-lucide="book-open"></i>
+                      <input type="number" id="Study_Hours" name="Study_Hours" min="0" max="24" step="0.1" placeholder="e.g. 4" required />
+                    </div>
+                    <small class="hint">Between 0 and 24 hours</small>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Physical_Activity_Hours">Physical Activity (hours per day)</label>
+                    <div class="input-wrap">
+                      <i data-lucide="dumbbell"></i>
+                      <input type="number" id="Physical_Activity_Hours" name="Physical_Activity_Hours" min="0" max="24" step="0.1" placeholder="e.g. 1.5" required />
+                    </div>
+                    <small class="hint">Between 0 and 24 hours</small>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Sleep_Hours_Per_Night">Sleep (hours per night)</label>
+                    <div class="input-wrap">
+                      <i data-lucide="moon"></i>
+                      <input type="number" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.1" placeholder="e.g. 7" required />
+                    </div>
+                    <small class="hint">Between 0 and 24 hours</small>
+                    <span class="error-msg"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="Stress_Level">Stress Level</label>
+                    <div class="input-wrap">
+                      <i data-lucide="activity"></i>
+                      <select id="Stress_Level" name="Stress_Level" required>
+                        <option value="" selected disabled>Select stress level</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Very High</option>
+                      </select>
+                    </div>
+                    <span class="error-msg"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Navigation buttons -->
+              <div class="form-actions">
+                <button type="button" class="btn btn--ghost" id="prevBtn">
+                  <i data-lucide="arrow-left"></i> Previous
+                </button>
+                <button type="button" class="btn btn--primary" id="nextBtn">
+                  Next <i data-lucide="arrow-right"></i>
+                </button>
+                <button type="submit" class="btn btn--primary" id="submitBtn">
+                  Get My Score <i data-lucide="sparkles"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ---------- RESULT AREA (hidden until submit) ---------- -->
+          <div id="resultArea" class="result" hidden>
+
+            <!-- Loading state -->
+            <div id="loadingState" class="result__state" hidden>
+              <div class="spinner"></div>
+              <h3>Analyzing your answers...</h3>
+              <p>Waiting for the ML model to respond.</p>
+            </div>
+
+            <!-- Success state -->
+            <div id="successState" class="result__state" hidden>
+              <h3>Your Predicted Mental Health Score</h3>
+              <div class="gauge">
+                <svg viewBox="0 0 200 200">
+                  <defs>
+                    <linearGradient id="gaugeGradient" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#5146E5" />
+                      <stop offset="100%" stop-color="#8B5CF6" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="gauge__track" cx="100" cy="100" r="90" />
+                  <circle class="gauge__ring" id="gaugeRing" cx="100" cy="100" r="90" />
+                </svg>
+                <div class="gauge__value" id="scoreValue">0.00</div>
+              </div>
+              <p class="result__explain">
+                This number is a prediction made by a machine learning model from the answers you gave.
+                The ring is decorative only. It does not show a scale, because this app does not assume
+                what range the score has or whether higher or lower is better.
+              </p>
+              <p class="result__disclaimer">
+                <i data-lucide="info"></i>
+                For learning and demonstration only. It is not medical advice or a diagnosis.
+              </p>
+              <button type="button" class="btn btn--primary" id="resetBtn">
+                <i data-lucide="rotate-ccw"></i> Take Another Assessment
+              </button>
+            </div>
+
+            <!-- Error state -->
+            <div id="errorState" class="result__state" hidden>
+              <div class="error-icon"><i data-lucide="alert-triangle"></i></div>
+              <h3>Something went wrong</h3>
+              <p id="errorMessage" class="result__error-text"></p>
+              <div class="result__buttons">
+                <button type="button" class="btn btn--ghost" id="backBtn">
+                  <i data-lucide="arrow-left"></i> Back to Form
+                </button>
+                <button type="button" class="btn btn--primary" id="retryBtn">
+                  <i data-lucide="refresh-cw"></i> Try Again
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="section section--tint" id="how-it-works">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2>How It Works</h2>
+          <p>Three simple steps from your answers to your predicted score.</p>
+        </div>
+        <div class="steps">
+          <div class="card step-card reveal">
+            <div class="step-card__icon"><i data-lucide="clipboard-list"></i></div>
+            <span class="step-card__num">1</span>
+            <h3>Enter Your Information</h3>
+            <p>Share details about your background, social media use, study, sleep and activity.</p>
+          </div>
+          <div class="card step-card reveal">
+            <div class="step-card__icon"><i data-lucide="cpu"></i></div>
+            <span class="step-card__num">2</span>
+            <h3>ML Model Analyzes the Input</h3>
+            <p>Your answers are sent to a FastAPI backend where a trained model makes a prediction.</p>
+          </div>
+          <div class="card step-card reveal">
+            <div class="step-card__icon"><i data-lucide="gauge"></i></div>
+            <span class="step-card__num">3</span>
+            <h3>View Your Predicted Score</h3>
+            <p>The score returned by the model is shown on a clear result card.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
+      <div class="container about reveal">
+        <div class="about__text">
+          <h2>About the Project</h2>
+          <p>
+            MindTrack is a Machine Learning project that explores the relationship between
+            digital behavior and student wellbeing. A model was trained on data about social media
+            usage, academic activity, sleep, physical activity and stress.
+          </p>
+          <p>
+            The model predicts a mental health score from new inputs. The result is a statistical
+            prediction made for learning purposes. It is not a clinical assessment, and it should not
+            replace advice from a qualified professional.
+          </p>
+        </div>
+        <div class="about__tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Scikit-learn</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="brand brand--light">
+          <span class="brand__icon"><i data-lucide="brain"></i></span>
+          <span class="brand__name">MindTrack</span>
+        </div>
+        <p class="footer__sub">Machine Learning Project</p>
+      </div>
+      <p class="footer__stack">Built with HTML, CSS, JavaScript, Python, FastAPI, and Scikit-learn</p>
+      <p class="footer__copy">&copy; <span id="year">2026</span> MindTrack. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
